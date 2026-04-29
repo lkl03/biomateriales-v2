@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/", "destination": "/BioMateriales-v2.html" }]
+}

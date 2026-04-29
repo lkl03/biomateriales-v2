@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BioMateriales SRL — Titanio y aceros inoxidables</title>
+  <meta name="description" content="Titanio y aceros inoxidables grado médico e industrial. Certificación ASTM, trazabilidad completa. Buenos Aires, Argentina." />
+  <style>
+/* ============================================================
+   BioMateriales — Variant B (industrial premium)
+   Paleta: manila / charcoal / cobre quemado
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --paper:    #f4efe6;
+  --paper-2:  #ece6d8;
+  --paper-3:  #ddd5c2;
+  --bone:     #faf6ec;
+
+  --char-950: #161410;
+  --char-900: #1f1d18;
+  --char-800: #2b2922;
+  --char-700: #3d3a32;
+  --char-600: #5e594e;
+  --char-500: #7d776a;
+  --char-400: #a39c8c;
+  --char-300: #c4bca9;
+  --char-200: #d8d1bf;
+  --char-100: #e8e2d2;
+
+  --copper-900: #4a2412;
+  --copper-700: #7c3e1f;
+  --copper-500: #a85a32;
+  --copper-300: #d18a5e;
+  --copper-100: #ecd4c0;
+
+  --max-w: 1320px;
+  --gutter: 48px;
+  --nav-h: 68px;
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--char-800);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+h1,h2,h3,h4 { margin: 0; color: var(--char-950); font-weight: 500; letter-spacing: -0.02em; }
+p { margin: 0; }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--char-600);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.kicker .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--copper-700); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 0;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  transition: all 180ms ease;
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+.btn-solid { background: var(--char-950); color: var(--bone); }
+.btn-solid:hover { background: var(--copper-700); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--char-950); border: 1px solid var(--char-950); }
+.btn-outline:hover { background: var(--char-950); color: var(--bone); }
+.btn svg { width: 14px; height: 14px; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 100;
+  background: rgba(244, 239, 230, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--paper-3);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; height: 100%;
+  padding: 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.nav-brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 600; font-size: 16px; color: var(--char-950); letter-spacing: -0.015em;
+}
+.nav-brand .mark {
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px;
+  background: var(--char-950); color: var(--bone);
+  font-family: var(--font-display); font-size: 16px; font-style: italic;
+  border-radius: 0;
+}
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-link { padding: 8px 14px; font-size: 13px; font-weight: 450; color: var(--char-700); transition: color 150ms; }
+.nav-link:hover { color: var(--copper-700); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.lang { font-family: var(--font-mono); font-size: 11px; color: var(--char-500); display: inline-flex; gap: 6px; }
+.lang button.active { color: var(--char-950); font-weight: 500; }
+.nav-mob { display: none; padding: 8px; }
+.nav-mobile {
+  display: none;
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--paper); border-bottom: 1px solid var(--paper-3);
+  padding: 16px var(--gutter) 24px; z-index: 99; flex-direction: column;
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a { padding: 14px 0; font-size: 18px; color: var(--char-950); font-weight: 500; border-bottom: 1px solid var(--paper-3); }
+
+/* HERO */
+.hero { padding: calc(var(--nav-h) + 56px) 0 88px; position: relative; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: center; }
+.hero-copy h1 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(56px, 7vw, 104px);
+  line-height: 1.02; letter-spacing: -0.025em; color: var(--char-950);
+  margin-top: 28px; margin-bottom: 12px;
+}
+.hero-copy h1 em { font-style: italic; color: var(--copper-700); }
+.hero-lead { margin-top: 28px; font-size: 17px; line-height: 1.55; color: var(--char-700); max-width: 480px; }
+.hero-ctas { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-meta {
+  margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--paper-3);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.hero-meta-item .v {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: 36px; letter-spacing: -0.02em; line-height: 1; color: var(--char-950);
+}
+.hero-meta-item .v sup { font-size: 14px; color: var(--copper-700); margin-left: 2px; }
+.hero-meta-item .l {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--char-500); margin-top: 8px;
+}
+
+.hero-sheet {
+  background: var(--bone); border: 1px solid var(--paper-3);
+  position: relative; display: flex; flex-direction: column;
+}
+.hero-sheet::before {
+  content: ""; position: absolute; top: -1px; right: -1px; bottom: -1px;
+  width: 4px; background: var(--copper-700);
+}
+.hero-sheet-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 22px; border-bottom: 1px solid var(--paper-3);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--char-600);
+}
+.hero-sheet-head .live { display: inline-flex; align-items: center; gap: 8px; color: var(--copper-700); }
+.hero-sheet-head .live::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--copper-700); animation: live-pulse 2s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--copper-300); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px transparent; }
+}
+.hero-sheet-body { padding: 28px 22px 8px; flex: 1; }
+.hero-sheet-title {
+  font-family: var(--font-display); font-weight: 400; font-size: 38px;
+  letter-spacing: -0.02em; color: var(--char-950); line-height: 1;
+}
+.hero-sheet-sub { font-family: var(--font-mono); font-size: 11px; color: var(--char-600); letter-spacing: 0.06em; margin-top: 8px; }
+.hero-sheet-rows { margin-top: 24px; display: grid; }
+.hero-sheet-row {
+  display: grid; grid-template-columns: 100px 1fr auto; align-items: baseline;
+  padding: 12px 0; border-top: 1px dashed var(--paper-3); gap: 12px;
+}
+.hero-sheet-row:last-child { border-bottom: 1px dashed var(--paper-3); }
+.hero-sheet-row .k { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--char-500); }
+.hero-sheet-row .v { font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--char-950); }
+.hero-sheet-row .u { font-family: var(--font-mono); font-size: 10px; color: var(--char-500); letter-spacing: 0.06em; }
+.hero-sheet-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 22px; border-top: 1px solid var(--paper-3);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+  color: var(--char-600); text-transform: uppercase;
+}
+.hero-sheet-foot a { color: var(--copper-700); display: inline-flex; align-items: center; gap: 6px; }
+
+/* SECTION SHARED */
+.section { padding: 110px 0; }
+.section-head {
+  display: grid; grid-template-columns: 220px 1fr 1fr; gap: 48px;
+  margin-bottom: 56px; padding-top: 28px; border-top: 1px solid var(--paper-3); align-items: start;
+}
+.section-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper-700); }
+.section-title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 60px); line-height: 1;
+  letter-spacing: -0.025em; color: var(--char-950); text-wrap: balance;
+}
+.section-title em { font-style: italic; color: var(--copper-700); }
+.section-desc { font-size: 15px; line-height: 1.55; color: var(--char-700); max-width: 380px; }
+
+/* PRODUCTOS */
+.prod-table { border-top: 1px solid var(--char-200); }
+.prod-row {
+  display: grid;
+  grid-template-columns: 60px 1.4fr 1.4fr 0.9fr 0.9fr 0.9fr 80px;
+  gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--paper-3);
+  align-items: center; position: relative; transition: background 200ms ease, padding 200ms ease;
+}
+.prod-row:hover { background: var(--bone); padding-left: 16px; padding-right: 16px; }
+.prod-row .pn { font-family: var(--font-mono); font-size: 11px; color: var(--char-500); letter-spacing: 0.06em; }
+.prod-row .pgrade { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.02em; color: var(--char-950); font-weight: 400; line-height: 1.05; }
+.prod-row .pgrade .norm { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--copper-700); letter-spacing: 0.1em; margin-top: 6px; text-transform: uppercase; }
+.prod-row .pdesc { font-size: 13px; color: var(--char-700); line-height: 1.5; }
+.prod-row .pcell .label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; color: var(--char-500); text-transform: uppercase; }
+.prod-row .pcell .val { font-family: var(--font-display); font-size: 22px; font-style: italic; color: var(--char-950); margin-top: 2px; letter-spacing: -0.01em; line-height: 1; }
+.prod-row .pcell .val span { font-family: var(--font-mono); font-style: normal; font-size: 10px; color: var(--char-500); margin-left: 4px; letter-spacing: 0.04em; }
+.prod-row .parr { text-align: right; color: var(--char-400); transition: color 200ms ease, transform 200ms ease; }
+.prod-row:hover .parr { color: var(--copper-700); transform: translateX(4px); }
+
+/* ABOUT */
+.about { padding: 110px 0; background: var(--bone); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: stretch; }
+.about-figure {
+  position: relative;
+  background: linear-gradient(135deg, var(--char-700), var(--char-950));
+  min-height: 520px; display: flex; align-items: flex-end; padding: 24px; overflow: hidden;
+}
+.about-figure img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.85; filter: grayscale(0.2) contrast(1.05); mix-blend-mode: multiply;
+}
+.about-figure-cap {
+  position: relative; z-index: 2;
+  background: var(--char-950); color: var(--bone);
+  padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; width: 100%;
+}
+.about-figure-cap .ttl { font-family: var(--font-display); font-style: italic; font-size: 18px; }
+.about-figure-cap .yr { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--copper-300); }
+.about-copy h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1; letter-spacing: -0.025em; }
+.about-copy h2 em { font-style: italic; color: var(--copper-700); }
+.about-copy .lead { margin-top: 24px; font-size: 17px; line-height: 1.55; color: var(--char-700); max-width: 520px; }
+.about-points { margin-top: 36px; }
+.about-point { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--paper-3); }
+.about-point:last-child { border-bottom: 1px solid var(--paper-3); }
+.about-point-num { font-family: var(--font-mono); font-size: 11px; color: var(--copper-700); letter-spacing: 0.08em; }
+.about-point-title { font-weight: 600; color: var(--char-950); font-size: 15px; }
+.about-point-desc { font-size: 14px; color: var(--char-700); margin-top: 4px; line-height: 1.55; }
+
+/* APLICACIONES */
+.apps-filters { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+.apps-filter {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--char-700); padding: 8px 14px; border: 1px solid var(--paper-3); background: var(--bone); transition: all 150ms;
+}
+.apps-filter:hover { border-color: var(--char-700); }
+.apps-filter.active { background: var(--char-950); color: var(--bone); border-color: var(--char-950); }
+.apps-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: dense; gap: 8px; }
+.apps-tile { position: relative; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--paper-3); }
+.apps-tile.s-1 { grid-column: span 4; }
+.apps-tile.s-2 { grid-column: span 5; }
+.apps-tile.s-3 { grid-column: span 3; }
+.apps-tile.s-tall { grid-row: span 2; aspect-ratio: 4/5; }
+.apps-tile-cap {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 14px 16px; display: flex; justify-content: space-between; align-items: baseline;
+  color: var(--bone); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; background: linear-gradient(0deg, rgba(22,20,16,0.85), transparent);
+}
+.apps-tile-cap .label { font-family: var(--font-display); font-style: italic; font-size: 16px; letter-spacing: -0.01em; text-transform: none; }
+
+/* INDUSTRIAS */
+.ind-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; border-top: 1px solid var(--paper-3); }
+.ind-row {
+  display: grid; grid-template-columns: 50px 1fr auto; gap: 16px; align-items: center;
+  padding: 22px 0; border-bottom: 1px solid var(--paper-3);
+  transition: padding 200ms ease, background 200ms ease; text-decoration: none;
+}
+.ind-row:hover { padding-left: 12px; padding-right: 12px; background: var(--bone); }
+.ind-row .num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--char-500); }
+.ind-row .nm { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.02em; color: var(--char-950); font-weight: 400; }
+.ind-row .nm em { font-style: italic; }
+.ind-row .ar { color: var(--char-400); transition: all 200ms ease; }
+.ind-row:hover .ar { color: var(--copper-700); transform: translate(2px, -2px); }
+
+/* CERTIFICACIONES */
+.certs {
+  padding: 56px 0; background: var(--bone);
+  border-top: 1px solid var(--paper-3); border-bottom: 1px solid var(--paper-3); overflow: hidden;
+}
+.certs-head { text-align: center; margin-bottom: 32px; }
+.certs-head .kicker { justify-content: center; }
+.certs-head h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; margin-top: 10px; color: var(--char-950); letter-spacing: -0.02em; }
+.certs-head h3 em { font-style: italic; color: var(--copper-700); }
+.certs-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.certs-track { display: flex; gap: 56px; width: max-content; animation: cert-scroll 38s linear infinite; align-items: center; }
+.certs:hover .certs-track { animation-play-state: paused; }
+@keyframes cert-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.cert-cell { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.cert-cell .code { font-family: var(--font-display); font-size: 28px; font-style: italic; color: var(--char-950); letter-spacing: -0.02em; }
+.cert-cell .lab { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--char-600); text-transform: uppercase; border-left: 1px solid var(--paper-3); padding-left: 14px; }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: 320px 1fr; gap: 80px; align-items: start; }
+.faq-list { border-top: 1px solid var(--paper-3); }
+.faq-item { border-bottom: 1px solid var(--paper-3); }
+.faq-q {
+  width: 100%; text-align: left; padding: 22px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  font-family: var(--font-display); font-size: 22px; font-weight: 400;
+  color: var(--char-950); letter-spacing: -0.015em; line-height: 1.25;
+}
+.faq-icon {
+  width: 28px; height: 28px; border-radius: 0;
+  border: 1px solid var(--paper-3); background: var(--bone);
+  display: grid; place-items: center; flex-shrink: 0; transition: all 200ms; color: var(--char-700);
+}
+.faq-icon svg { width: 12px; height: 12px; transition: transform 250ms; }
+.faq-item.open .faq-icon { background: var(--char-950); color: var(--bone); border-color: var(--char-950); }
+.faq-item.open .faq-icon svg { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; font-size: 15px; color: var(--char-700); line-height: 1.6; padding-right: 60px; transition: max-height 300ms ease, padding 300ms ease; }
+.faq-item.open .faq-a { max-height: 400px; padding-bottom: 22px; }
+
+/* CONTACTO */
+.contact { padding: 110px 0; background: var(--bone); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.contact-info h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.025em; }
+.contact-info h2 em { font-style: italic; color: var(--copper-700); }
+.contact-info .lead { margin-top: 20px; font-size: 16px; color: var(--char-700); max-width: 440px; }
+.contact-channels { margin-top: 40px; border-top: 1px solid var(--paper-3); }
+.contact-ch { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--paper-3); }
+.contact-ch-l { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--char-500); }
+.contact-ch-v { font-size: 16px; color: var(--char-950); font-weight: 500; }
+.contact-form { background: var(--paper); border: 1px solid var(--paper-3); padding: 32px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--char-600); }
+.form-input, .form-textarea, .form-select {
+  padding: 11px 14px; font: inherit; font-size: 14px; color: var(--char-950);
+  background: var(--bone); border: 1px solid var(--paper-3); border-radius: 0;
+  width: 100%; font-family: inherit; transition: all 150ms;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { outline: none; border-color: var(--char-950); background: var(--paper); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-submit { margin-top: 6px; width: 100%; justify-content: center; padding: 14px; }
+
+/* FOOTER + ETERLAB */
+.footer { background: var(--paper); padding: 72px 0 0; border-top: 1px solid var(--paper-3); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px; }
+.footer-brand h3 { font-family: var(--font-display); font-size: 38px; font-weight: 400; letter-spacing: -0.025em; color: var(--char-950); }
+.footer-brand h3 em { font-style: italic; color: var(--copper-700); }
+.footer-brand p { margin-top: 14px; font-size: 14px; color: var(--char-700); max-width: 320px; line-height: 1.55; }
+.footer-col h4 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--char-500); margin-bottom: 16px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.footer-col a { font-size: 14px; color: var(--char-800); transition: color 150ms; }
+.footer-col a:hover { color: var(--copper-700); }
+.footer-meta { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-top: 1px solid var(--paper-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--char-500); }
+
+.eterlab-bar {
+  background: #0a0a0a; color: #b8b8b8;
+  text-align: center; font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px; padding: 14px 16px; letter-spacing: 0.01em;
+}
+.eterlab-bar a { color: #d83a7e; text-decoration: underline; text-underline-offset: 2px; }
+.eterlab-bar a:hover { color: #ff5096; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 600ms, transform 600ms; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .prod-row { grid-template-columns: 50px 1fr 1fr 80px; }
+  .prod-row .pdesc, .prod-row .pcell:nth-child(4) { display: none; }
+  .prod-row .pcell:nth-child(5) { grid-column: 2; }
+}
+@media (max-width: 900px) {
+  :root { --gutter: 24px; }
+  .section, .about, .contact { padding: 72px 0; }
+  .nav-links { display: none; }
+  .nav-right .btn { display: none; }
+  .nav-mob { display: inline-flex; }
+  .hero { padding: calc(var(--nav-h) + 40px) 0 56px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-meta { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; padding-top: 20px; }
+  .prod-row { grid-template-columns: 36px 1fr; padding: 20px 0; align-items: start; }
+  .prod-row .pcell, .prod-row .pdesc, .prod-row .parr { grid-column: 2; }
+  .prod-row .pcell { padding-top: 6px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-figure { min-height: 360px; }
+  .apps-grid { grid-template-columns: repeat(2, 1fr); }
+  .apps-tile, .apps-tile.s-1, .apps-tile.s-2, .apps-tile.s-3 { grid-column: span 1; }
+  .apps-tile.s-tall { grid-row: span 1; }
+  .ind-list { grid-template-columns: 1fr; }
+  .ind-row .nm { font-size: 20px; }
+  .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+  .faq-q { font-size: 18px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-form { padding: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-brand { grid-column: span 2; }
+}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Content (i18n — shared with v1) -->
+  <script type="text/babel">
+const CONTENT = {
+  es: {
+    nav: {
+      home: "Inicio", products: "Productos", about: "Quiénes somos",
+      applications: "Aplicaciones", standards: "Normas", faq: "Preguntas",
+      contact: "Contacto", cta: "Solicitar cotización",
+    },
+    hero: {
+      cta1: "Ver productos", cta2: "Contactar",
+    },
+    products: {
+      eyebrow: "Catálogo",
+      desc: "Comercializamos metales de alto desempeño con los respectivos certificados. Cada grado responde a exigencias específicas de la industria médica y metalmecánica.",
+      items: [
+        { grade: "Titanio Grado 2", norm: "ASTM F67", part: "TI-CP-G2", desc: "El titanio comercialmente más común y abundante. Combina excelente resistencia a la corrosión, soldabilidad, ductilidad y conformabilidad.", specs: [{ k: "Resistencia", v: "345", u: "MPa" }, { k: "Densidad", v: "4.51", u: "g/cm³" }, { k: "Módulo E", v: "105", u: "GPa" }] },
+        { grade: "Titanio Grado 4", norm: "ASTM F67", part: "TI-CP-G4", desc: "La mayor resistencia de todos los grados de titanio comercialmente puro. Excelente resistencia a la corrosión con buena conformabilidad y soldabilidad.", specs: [{ k: "Resistencia", v: "550", u: "MPa" }, { k: "Densidad", v: "4.51", u: "g/cm³" }, { k: "Módulo E", v: "104", u: "GPa" }] },
+        { grade: "Titanio Grado 5", norm: "ASTM F136", part: "TI-6AL-4V-ELI", desc: "Aleación alfa-beta tratable térmicamente para mayor fuerza. Alta resistencia a la corrosión y relación resistencia-peso sobresaliente.", specs: [{ k: "Resistencia", v: "860", u: "MPa" }, { k: "Densidad", v: "4.43", u: "g/cm³" }, { k: "Módulo E", v: "114", u: "GPa" }] },
+        { grade: "Acero inoxidable", norm: "ASTM F138", part: "SS-316L-VM", desc: "Acero apto para fabricación de prótesis e implantes quirúrgicos. Alta resistencia a la corrosión y biocompatibilidad comprobada.", specs: [{ k: "Resistencia", v: "490", u: "MPa" }, { k: "Densidad", v: "8.00", u: "g/cm³" }, { k: "Módulo E", v: "193", u: "GPa" }] },
+      ],
+    },
+    about: {
+      eyebrow: "Quiénes somos",
+      lead: "Somos una empresa proveedora de materiales para la industria médica y la metalmecánica. Nuestro objetivo es responder a tus necesidades con materiales de primera calidad y un trato cercano.",
+      points: [
+        { num: "01", title: "Experiencia + rapidez", desc: "Años de oficio para asesorar sobre grado, norma y disponibilidad en horas, no semanas." },
+        { num: "02", title: "Comunicación directa", desc: "Queremos que te sientas parte del proyecto. Sin intermediarios ni respuestas genéricas." },
+        { num: "03", title: "Calidad certificada", desc: "Cada entrega con su certificado ASTM correspondiente y trazabilidad completa del lote." },
+      ],
+    },
+    apps: {
+      desc: "Nuestros materiales se usan en industria aeroespacial, médica, industrial, oil & gas y procesos químicos.",
+      filters: [{ id: "all", label: "Todos" }, { id: "medicina", label: "Medicina" }, { id: "industria", label: "Industria" }, { id: "otros", label: "Otros" }],
+    },
+    industries: {
+      desc: "Trabajamos con rubros donde la precisión del material no es negociable.",
+      items: [
+        { title: "Medicina" }, { title: "Aeroespacial" }, { title: "Oil & Gas" }, { title: "Automotriz" },
+        { title: "Química" }, { title: "Metalmecánica" }, { title: "Deportivo" }, { title: "Custom" },
+      ],
+    },
+    norms: {
+      eyebrow: "Certificaciones",
+      items: [
+        { code: "ASTM F67", title: "Titanio no aleado" }, { code: "ASTM F136", title: "Ti-6Al-4V ELI" },
+        { code: "ASTM F138", title: "Acero 316L VM" }, { code: "ASTM B348", title: "Barras de titanio" },
+      ],
+    },
+    faq: {
+      desc: "Respuestas breves a las consultas más frecuentes sobre nuestros materiales y procesos.",
+      items: [
+        { q: "¿Entregan certificado del material?", a: "Sí. Todas nuestras entregas incluyen el certificado ASTM correspondiente al grado, con los resultados de los ensayos químicos y mecánicos del lote." },
+        { q: "¿Qué formatos comercializan?", a: "Principalmente barras redondas, cuadradas y placas, en distintos diámetros y espesores. Consultanos por medidas puntuales o corte a medida." },
+        { q: "¿Hacen envíos al interior del país?", a: "Sí, trabajamos con transportes propios y de terceros para envíos a todo el país. Tiempo y costo dependen del volumen y destino." },
+        { q: "¿Cuál es la diferencia entre Titanio Grado 2 y Grado 5?", a: "El Grado 2 es titanio comercialmente puro — buena ductilidad y resistencia media. El Grado 5 (Ti-6Al-4V) es una aleación, con más del doble de resistencia mecánica, ideal para aplicaciones estructurales o biomédicas exigentes." },
+        { q: "¿Tienen stock o trabajan contra pedido?", a: "Manejamos stock de los grados y medidas más habituales. Para requerimientos específicos, coordinamos la importación con tiempos acotados." },
+        { q: "¿Atienden a pequeños fabricantes o solo a grandes industrias?", a: "Atendemos ambos. Trabajamos desde tiradas de prototipo hasta lotes productivos — con el mismo nivel de atención y certificación." },
+      ],
+    },
+    contact: {
+      eyebrow: "Contacto",
+      lead: "Completá el formulario con el material que necesitás y te respondemos en menos de 48 horas con disponibilidad y cotización.",
+      channels: [
+        { label: "Teléfono", value: "+54 (11) 6813-9111" },
+        { label: "Email", value: "info@biomateriales.com.ar" },
+        { label: "Ubicación", value: "Buenos Aires, Argentina" },
+      ],
+      form: {
+        name: "Nombre y apellido", company: "Empresa", email: "Email", phone: "Teléfono",
+        interest: "Material de interés", message: "Detalles del proyecto",
+        submit: "Enviar consulta", placeholder_msg: "Grado, norma, medida estimada, cantidad, plazo…",
+        options: ["Titanio Grado 2", "Titanio Grado 4", "Titanio Grado 5", "Acero inoxidable F138", "Otros / consulta"],
+      },
+    },
+    footer: {
+      tagline: "Proveedor de titanio y aceros inoxidables para la industria médica e industrial. Buenos Aires, Argentina.",
+      col1: { title: "Producto", items: ["Titanio Grado 2", "Titanio Grado 4", "Titanio Grado 5", "Acero F138"] },
+      col2: { title: "Empresa", items: ["Quiénes somos", "Aplicaciones", "Certificaciones", "FAQ"] },
+      col3: { title: "Contacto", items: ["+54 (11) 6813-9111", "info@biomateriales.com.ar", "Buenos Aires, AR"] },
+    },
+  },
+  en: {
+    nav: {
+      home: "Home", products: "Products", about: "About",
+      applications: "Applications", standards: "Standards", faq: "FAQ",
+      contact: "Contact", cta: "Request a quote",
+    },
+    hero: {
+      cta1: "See products", cta2: "Contact",
+    },
+    products: {
+      eyebrow: "Catalog",
+      desc: "We stock high-performance metals with their certificates. Each grade meets specific demands of the medical and metalworking industries.",
+      items: [
+        { grade: "Titanium Grade 2", norm: "ASTM F67", part: "TI-CP-G2", desc: "The most common commercially pure titanium. Excellent corrosion resistance, weldability, ductility and formability.", specs: [{ k: "Strength", v: "345", u: "MPa" }, { k: "Density", v: "4.51", u: "g/cm³" }, { k: "E-Modulus", v: "105", u: "GPa" }] },
+        { grade: "Titanium Grade 4", norm: "ASTM F67", part: "TI-CP-G4", desc: "Highest strength of all commercially pure titanium grades. Great corrosion resistance, good weldability.", specs: [{ k: "Strength", v: "550", u: "MPa" }, { k: "Density", v: "4.51", u: "g/cm³" }, { k: "E-Modulus", v: "104", u: "GPa" }] },
+        { grade: "Titanium Grade 5", norm: "ASTM F136", part: "TI-6AL-4V-ELI", desc: "Heat-treatable alpha-beta alloy. High strength-to-weight ratio, excellent corrosion resistance.", specs: [{ k: "Strength", v: "860", u: "MPa" }, { k: "Density", v: "4.43", u: "g/cm³" }, { k: "E-Modulus", v: "114", u: "GPa" }] },
+        { grade: "Stainless steel", norm: "ASTM F138", part: "SS-316L-VM", desc: "Suitable for surgical implants and prosthetics. High corrosion resistance and proven biocompatibility.", specs: [{ k: "Strength", v: "490", u: "MPa" }, { k: "Density", v: "8.00", u: "g/cm³" }, { k: "E-Modulus", v: "193", u: "GPa" }] },
+      ],
+    },
+    about: {
+      eyebrow: "About us",
+      lead: "We supply materials to the medical and metalworking industries. Our goal: first-rate materials with direct, close communication.",
+      points: [
+        { num: "01", title: "Experience + speed", desc: "Years of trade know-how to advise on grade, standard and availability in hours, not weeks." },
+        { num: "02", title: "Direct communication", desc: "We want you to feel part of the project. No middlemen, no generic replies." },
+        { num: "03", title: "Certified quality", desc: "Every delivery ships with its ASTM certificate and complete lot traceability." },
+      ],
+    },
+    apps: {
+      desc: "Used in aerospace, medical, general industry, oil & gas and chemical processing.",
+      filters: [{ id: "all", label: "All" }, { id: "medicina", label: "Medical" }, { id: "industria", label: "Industry" }, { id: "otros", label: "Other" }],
+    },
+    industries: {
+      desc: "We work with sectors where material precision isn't negotiable.",
+      items: [
+        { title: "Medical" }, { title: "Aerospace" }, { title: "Oil & Gas" }, { title: "Automotive" },
+        { title: "Chemical" }, { title: "Metalworking" }, { title: "Sports" }, { title: "Custom" },
+      ],
+    },
+    norms: {
+      eyebrow: "Standards",
+      items: [
+        { code: "ASTM F67", title: "Unalloyed titanium" }, { code: "ASTM F136", title: "Ti-6Al-4V ELI" },
+        { code: "ASTM F138", title: "Steel 316L VM" }, { code: "ASTM B348", title: "Titanium bars" },
+      ],
+    },
+    faq: {
+      desc: "Short answers to the most common questions about our materials and process.",
+      items: [
+        { q: "Do you provide a material certificate?", a: "Yes. Every shipment includes the ASTM certificate for the grade, with chemical and mechanical test results for the lot." },
+        { q: "What formats do you supply?", a: "Mainly round and square bars and plates, in various diameters and thicknesses. Ask for specific sizes or cut-to-size." },
+        { q: "Do you ship across Argentina?", a: "Yes. Own and third-party logistics across the country. Lead time and cost depend on volume and destination." },
+        { q: "What's the difference between Grade 2 and Grade 5 titanium?", a: "Grade 2 is commercially pure — good ductility, medium strength. Grade 5 (Ti-6Al-4V) is an alloy with more than double the strength, ideal for demanding structural or biomedical applications." },
+        { q: "Stock or made-to-order?", a: "We stock the most common grades and sizes. For specific needs, we coordinate imports with tight lead times." },
+        { q: "Do you work with small fabricators?", a: "Yes. From prototype runs to production batches — same level of care and certification." },
+      ],
+    },
+    contact: {
+      eyebrow: "Contact",
+      lead: "Fill the form with the material you need and we'll get back within 48 hours with availability and a quote.",
+      channels: [
+        { label: "Phone", value: "+54 (11) 6813-9111" },
+        { label: "Email", value: "info@biomateriales.com.ar" },
+        { label: "Location", value: "Buenos Aires, Argentina" },
+      ],
+      form: {
+        name: "Full name", company: "Company", email: "Email", phone: "Phone",
+        interest: "Material of interest", message: "Project details",
+        submit: "Send inquiry", placeholder_msg: "Grade, standard, approximate size, quantity, deadline…",
+        options: ["Titanium Grade 2", "Titanium Grade 4", "Titanium Grade 5", "Stainless steel F138", "Other / inquiry"],
+      },
+    },
+    footer: {
+      tagline: "Titanium and stainless steel supplier for medical and industrial use. Buenos Aires, Argentina.",
+      col1: { title: "Product", items: ["Titanium Grade 2", "Titanium Grade 4", "Titanium Grade 5", "Steel F138"] },
+      col2: { title: "Company", items: ["About us", "Applications", "Standards", "FAQ"] },
+      col3: { title: "Contact", items: ["+54 (11) 6813-9111", "info@biomateriales.com.ar", "Buenos Aires, AR"] },
+    },
+  },
+};
+window.CONTENT = CONTENT;
+  </script>
+
+  <!-- App -->
+  <script type="text/babel">
+const { useState, useEffect } = React;
+const T = window.CONTENT;
+
+function Nav({ t, lang, setLang, menuOpen, setMenuOpen }) {
+  return (
+    <>
+      <nav className="nav">
+        <div className="nav-inner">
+          <a href="#home" className="nav-brand" onClick={() => setMenuOpen(false)}>
+            <span className="mark">B</span>
+            <span>BioMateriales</span>
+          </a>
+          <div className="nav-links">
+            <a className="nav-link" href="#products">{t.nav.products}</a>
+            <a className="nav-link" href="#about">{t.nav.about}</a>
+            <a className="nav-link" href="#applications">{t.nav.applications}</a>
+            <a className="nav-link" href="#standards">{t.nav.standards}</a>
+            <a className="nav-link" href="#faq">{t.nav.faq}</a>
+          </div>
+          <div className="nav-right">
+            <div className="lang">
+              <button className={lang === "es" ? "active" : ""} onClick={() => setLang("es")}>ES</button>
+              <span>·</span>
+              <button className={lang === "en" ? "active" : ""} onClick={() => setLang("en")}>EN</button>
+            </div>
+            <a href="#contact" className="btn btn-solid" style={{ padding: "10px 16px", fontSize: 12 }}>{t.nav.cta}</a>
+            <button className="nav-mob" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+                {menuOpen ? <><path d="M5 5 L17 17"/><path d="M17 5 L5 17"/></> : <><path d="M3 8 L19 8"/><path d="M3 14 L19 14"/></>}
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+      <div className={`nav-mobile ${menuOpen ? "open" : ""}`}>
+        <a href="#products" onClick={() => setMenuOpen(false)}>{t.nav.products}</a>
+        <a href="#about" onClick={() => setMenuOpen(false)}>{t.nav.about}</a>
+        <a href="#applications" onClick={() => setMenuOpen(false)}>{t.nav.applications}</a>
+        <a href="#standards" onClick={() => setMenuOpen(false)}>{t.nav.standards}</a>
+        <a href="#faq" onClick={() => setMenuOpen(false)}>{t.nav.faq}</a>
+        <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
+      </div>
+    </>
+  );
+}
+
+function Hero({ t, lang }) {
+  const featured = t.products.items[2];
+  return (
+    <section id="home" className="hero">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <div className="kicker"><span className="dot"></span>{lang === "es" ? "Materia prima certificada · ASTM" : "Certified raw materials · ASTM"}</div>
+          <h1>{lang === "es" ? <>Titanio y aceros<br/><em>de grado médico</em></> : <>Medical-grade<br/><em>titanium & steel</em></>}</h1>
+          <p className="hero-lead">{lang === "es"
+            ? "Aleaciones bajo norma ASTM para implantes, prótesis e instrumental quirúrgico. Stock permanente, trazabilidad completa, despachos en 48 hs."
+            : "ASTM-grade alloys for implants, prosthetics and surgical instruments. Permanent stock, full traceability, 48-hour dispatch."}</p>
+          <div className="hero-ctas">
+            <a href="#products" className="btn btn-solid">
+              {t.hero.cta1}
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 8 L13 8 M9 4 L13 8 L9 12" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </a>
+            <a href="#contact" className="btn btn-outline">{t.hero.cta2}</a>
+          </div>
+          <div className="hero-meta">
+            <div className="hero-meta-item">
+              <div className="v">2016</div>
+              <div className="l">{lang === "es" ? "Operando desde" : "Operating since"}</div>
+            </div>
+            <div className="hero-meta-item">
+              <div className="v">04<sup>+</sup></div>
+              <div className="l">{lang === "es" ? "Normas ASTM" : "ASTM standards"}</div>
+            </div>
+            <div className="hero-meta-item">
+              <div className="v">48<span style={{fontSize:18, fontFamily:'var(--font-mono)', color:'var(--char-500)', marginLeft:4}}>hs</span></div>
+              <div className="l">{lang === "es" ? "Despacho promedio" : "Avg. dispatch"}</div>
+            </div>
+          </div>
+        </div>
+        <aside className="hero-sheet" aria-label="Datasheet">
+          <div className="hero-sheet-head">
+            <span>Spec sheet · 03</span>
+            <span className="live">{lang === "es" ? "En stock" : "In stock"}</span>
+          </div>
+          <div className="hero-sheet-body">
+            <div className="hero-sheet-title">{featured.grade}</div>
+            <div className="hero-sheet-sub">{featured.norm} · {featured.part}</div>
+            <div className="hero-sheet-rows">
+              {featured.specs.map((s,i) => (
+                <div key={i} className="hero-sheet-row">
+                  <span className="k">{s.k}</span>
+                  <span className="v">{s.v}</span>
+                  <span className="u">{s.u}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="hero-sheet-foot">
+            <span>Lot · BM-{new Date().getFullYear()}-0312</span>
+            <a href="#products">{lang === "es" ? "Ver catálogo" : "Catalogue"} →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function Products({ t, lang }) {
+  return (
+    <section id="products" className="section">
+      <div className="container">
+        <div className="section-head">
+          <div className="section-num">01 / {lang === "es" ? "Catálogo" : "Catalogue"}</div>
+          <h2 className="section-title">{lang === "es" ? <>Materiales <em>en stock</em></> : <>Materials <em>in stock</em></>}</h2>
+          <p className="section-desc">{t.products.desc}</p>
+        </div>
+        <div className="prod-table">
+          {t.products.items.map((p, i) => (
+            <article key={i} className="prod-row reveal">
+              <div className="pn">0{i+1}</div>
+              <div className="pgrade">{p.grade}<span className="norm">{p.norm} · {p.part}</span></div>
+              <div className="pdesc">{p.desc}</div>
+              {p.specs.map((s,j) => (
+                <div key={j} className="pcell">
+                  <div className="label">{s.k}</div>
+                  <div className="val">{s.v}<span>{s.u}</span></div>
+                </div>
+              ))}
+              <div className="parr">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 15 L15 5 M8 5 L15 5 L15 12" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About({ t, lang }) {
+  return (
+    <section id="about" className="about">
+      <div className="container">
+        <div className="section-head" style={{ borderTop: 'none', paddingTop: 0 }}>
+          <div className="section-num">02 / {lang === "es" ? "Empresa" : "Company"}</div>
+          <h2 className="section-title">{lang === "es" ? <>Materia prima <em>seria</em>, sin intermediarios.</> : <>Serious raw <em>materials</em>, no middlemen.</>}</h2>
+          <p className="section-desc">{t.about.lead}</p>
+        </div>
+        <div className="about-grid">
+          <div className="about-figure reveal">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900&auto=format&fit=crop&q=80" alt="" onError={(e)=>{e.target.style.display='none';}} />
+            <div className="about-figure-cap">
+              <span className="ttl">{lang === "es" ? "Planta y depósito" : "Plant & warehouse"}</span>
+              <span className="yr">EST. 2016</span>
+            </div>
+          </div>
+          <div className="about-copy reveal">
+            <h2>{lang === "es" ? <>Importadores <em>directos</em>.</> : <>Direct <em>importers</em>.</>}</h2>
+            <p className="lead">{t.about.lead}</p>
+            <div className="about-points">
+              {t.about.points.map((pt, i) => (
+                <div key={i} className="about-point">
+                  <div className="about-point-num">0{i+1}</div>
+                  <div>
+                    <div className="about-point-title">{pt.title}</div>
+                    <div className="about-point-desc">{pt.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const APP_TILES = [
+  { cat: "medicina", label: "Implantes dentales", size: "s-1 s-tall", grad: ["#a85a32", "#4a2412"] },
+  { cat: "industria", label: "Ti-6Al-4V barras", size: "s-2", grad: ["#5e594e", "#161410"] },
+  { cat: "industria", label: "Aeroespacial", size: "s-3", grad: ["#2b2922", "#161410"] },
+  { cat: "medicina", label: "Ortopedia", size: "s-1", grad: ["#d18a5e", "#7c3e1f"] },
+  { cat: "otros", label: "Relojería", size: "s-2", grad: ["#a39c8c", "#3d3a32"] },
+  { cat: "industria", label: "Oil & Gas", size: "s-1", grad: ["#3d3a32", "#161410"] },
+  { cat: "medicina", label: "Instrumental", size: "s-1", grad: ["#7d776a", "#2b2922"] },
+  { cat: "otros", label: "Bicicletas", size: "s-2", grad: ["#7c3e1f", "#4a2412"] },
+];
+
+function Applications({ t, lang }) {
+  const [active, setActive] = useState("all");
+  const list = active === "all" ? APP_TILES : APP_TILES.filter(i => i.cat === active);
+  return (
+    <section id="applications" className="section">
+      <div className="container">
+        <div className="section-head">
+          <div className="section-num">03 / {lang === "es" ? "Aplicaciones" : "Applications"}</div>
+          <h2 className="section-title">{lang === "es" ? <>De la <em>idea</em> al uso final</> : <>From <em>idea</em> to end use</>}</h2>
+          <p className="section-desc">{t.apps.desc}</p>
+        </div>
+        <div className="apps-filters">
+          {t.apps.filters.map(f => (
+            <button key={f.id} className={`apps-filter ${active === f.id ? "active" : ""}`} onClick={() => setActive(f.id)}>{f.label}</button>
+          ))}
+        </div>
+        <div className="apps-grid">
+          {list.map((it, i) => (
+            <div key={`${active}-${i}`} className={`apps-tile ${it.size}`} style={{ background: `linear-gradient(135deg, ${it.grad[0]}, ${it.grad[1]})` }}>
+              <div className="apps-tile-cap">
+                <span className="label">{it.label}</span>
+                <span>{String(i+1).padStart(2,'0')}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Industries({ t, lang }) {
+  return (
+    <section id="industries" className="section" style={{ background: 'var(--bone)' }}>
+      <div className="container">
+        <div className="section-head">
+          <div className="section-num">04 / {lang === "es" ? "Sectores" : "Sectors"}</div>
+          <h2 className="section-title">{lang === "es" ? <>Donde <em>somos parte</em></> : <>Where we <em>belong</em></>}</h2>
+          <p className="section-desc">{t.industries.desc}</p>
+        </div>
+        <div className="ind-list">
+          {t.industries.items.map((it, i) => (
+            <a key={i} href="#applications" className="ind-row">
+              <span className="num">{String(i+1).padStart(2,'0')}</span>
+              <span className="nm"><em>{it.title}</em></span>
+              <span className="ar">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M5 13 L13 5 M7 5 L13 5 L13 11" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Certs({ t, lang }) {
+  const items = [...t.norms.items, ...t.norms.items, ...t.norms.items];
+  return (
+    <section id="standards" className="certs">
+      <div className="container certs-head">
+        <div className="kicker"><span className="dot"></span>{t.norms.eyebrow}</div>
+        <h3>{lang === "es" ? <>Materiales <em>con norma</em></> : <>Materials <em>to standard</em></>}</h3>
+      </div>
+      <div className="certs-mask">
+        <div className="certs-track">
+          {items.map((n, i) => (
+            <div key={i} className="cert-cell">
+              <span className="code">{n.code}</span>
+              <span className="lab">{n.title}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQ({ t, lang }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <section id="faq" className="section">
+      <div className="container">
+        <div className="section-head">
+          <div className="section-num">05 / FAQ</div>
+          <h2 className="section-title">{lang === "es" ? <>Lo que <em>nos preguntan</em></> : <>What people <em>ask us</em></>}</h2>
+          <p className="section-desc">{t.faq.desc}</p>
+        </div>
+        <div className="faq-grid">
+          <div></div>
+          <div className="faq-list">
+            {t.faq.items.map((q, i) => (
+              <div key={i} className={`faq-item ${open === i ? "open" : ""}`}>
+                <button className="faq-q" onClick={() => setOpen(open === i ? -1 : i)}>
+                  <span>{q.q}</span>
+                  <span className="faq-icon">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M6 1 L6 11 M1 6 L11 6"/></svg>
+                  </span>
+                </button>
+                <div className="faq-a">{q.a}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact({ t, lang }) {
+  const [sent, setSent] = useState(false);
+  const submit = (e) => { e.preventDefault(); setSent(true); setTimeout(() => setSent(false), 3000); };
+  return (
+    <section id="contact" className="contact">
+      <div className="container">
+        <div className="contact-grid">
+          <div className="contact-info">
+            <div className="kicker"><span className="dot"></span>06 / {t.contact.eyebrow}</div>
+            <h2 style={{ marginTop: 16 }}>{lang === "es" ? <>Contános tu <em>proyecto</em>.</> : <>Tell us about your <em>project</em>.</>}</h2>
+            <p className="lead">{t.contact.lead}</p>
+            <div className="contact-channels">
+              {t.contact.channels.map((c, i) => (
+                <div key={i} className="contact-ch">
+                  <span className="contact-ch-l">{c.label}</span>
+                  <span className="contact-ch-v">{c.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <form className="contact-form" onSubmit={submit}>
+            <div className="form-row">
+              <div className="form-field"><label className="form-label">{t.contact.form.name}</label><input className="form-input" type="text" required /></div>
+              <div className="form-field"><label className="form-label">{t.contact.form.company}</label><input className="form-input" type="text" /></div>
+            </div>
+            <div className="form-row">
+              <div className="form-field"><label className="form-label">{t.contact.form.email}</label><input className="form-input" type="email" required /></div>
+              <div className="form-field"><label className="form-label">{t.contact.form.phone}</label><input className="form-input" type="tel" /></div>
+            </div>
+            <div className="form-field">
+              <label className="form-label">{t.contact.form.interest}</label>
+              <select className="form-select" defaultValue="">
+                <option value="" disabled>—</option>
+                {t.contact.form.options.map((o, i) => <option key={i}>{o}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label className="form-label">{t.contact.form.message}</label>
+              <textarea className="form-textarea" placeholder={t.contact.form.placeholder_msg} />
+            </div>
+            <button className="btn btn-solid form-submit" type="submit">
+              {sent ? "✓ " + (lang === "es" ? "Enviado" : "Sent") : t.contact.form.submit}
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer({ t, lang }) {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <h3>Bio<em>materiales</em></h3>
+            <p>{t.footer.tagline}</p>
+          </div>
+          {[t.footer.col1, t.footer.col2, t.footer.col3].map((col, i) => (
+            <div key={i} className="footer-col">
+              <h4>{col.title}</h4>
+              <ul>{col.items.map((item, j) => <li key={j}><a href="#">{item}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div className="footer-meta">
+          <span>© {new Date().getFullYear()} BioMateriales SRL · CUIT 30-71234567-8</span>
+          <span>Buenos Aires · Argentina</span>
+        </div>
+      </div>
+      <div className="eterlab-bar">
+        ©2026 | diseñado y desarrollado por <a href="https://eterlab.co" target="_blank" rel="noopener">eterlab</a>.
+      </div>
+    </footer>
+  );
+}
+
+function App() {
+  const [lang, setLang] = useState("es");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const t = T[lang];
+
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+    }, { threshold: 0.12 });
+    const tm = setTimeout(() => document.querySelectorAll(".reveal").forEach(el => io.observe(el)), 100);
+    return () => { clearTimeout(tm); io.disconnect(); };
+  }, [lang]);
+
+  return (
+    <>
+      <Nav t={t} lang={lang} setLang={setLang} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <main>
+        <Hero t={t} lang={lang} />
+        <Products t={t} lang={lang} />
+        <About t={t} lang={lang} />
+        <Applications t={t} lang={lang} />
+        <Industries t={t} lang={lang} />
+        <Certs t={t} lang={lang} />
+        <FAQ t={t} lang={lang} />
+        <Contact t={t} lang={lang} />
+      </main>
+      <Footer t={t} lang={lang} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
